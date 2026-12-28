@@ -220,7 +220,7 @@ src/
   PbiMcpServer.Tests/      Unit tests (xUnit)
 docs/                      Reference, change log, contributor guides
 BUILD_ALL.ps1              Build, test and package
-.version                   Version number of the next build
+.version                   Version number: base version and build number of the last release
 ```
 
 ### Settings

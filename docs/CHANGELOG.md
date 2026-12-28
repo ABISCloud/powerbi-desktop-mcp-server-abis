@@ -8,6 +8,8 @@ Entries marked *(plan #n)* refer to an item in the maintainers' work plan.
 
 ## [Unreleased]
 
+## [2.1.0.15] - 2026-12-28
+
 Changes since build 2.1.0.13. This is the first batch of the weakness fix plan ("step A"): small,
 self-contained fixes that need no change in abis-core.
 
@@ -121,6 +123,11 @@ Read these before rolling the build out.
 
 ### Open-source preparation
 
+- **Every release gets its own number, from one place.** The `.version` file is now the only source of the version.
+  `PbiMcpServer.csproj` reads it, where it used to hold a fixed `2.1.0.4`, so the file properties of the executable,
+  its file name and the `.mcpb` packages show the same number. `BUILD_ALL.ps1 -VersionSuffix` now adds 1 to the
+  build number after the tests pass and before the build. It used to do so after the build.
+  `docs/CONTRIBUTING.md` describes the steps of a release.
 - **Clearer answers when the server runs without ABIS Desktop.**
   - A tool result larger than 300 KB used to fail with "Cannot save oversize response: ABIS workspace context
     unavailable". The error now gives the size and the limit, says to ask for less at a time, and says that

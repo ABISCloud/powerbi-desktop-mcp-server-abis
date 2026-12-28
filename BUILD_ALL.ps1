@@ -200,53 +200,9 @@ if (-not $SkipTests) {
 }
 Write-Host ""
 
-# Step 4: Build MCP Server
-Write-Host "Step 4: Building MCP Server..." -ForegroundColor Cyan
-dotnet build $projectPath --configuration Release
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "ERROR: Failed to build PbiMcpServer" -ForegroundColor Red
-    exit 1
-}
-Write-Host "[OK] Build completed" -ForegroundColor Green
-Write-Host ""
-
-# Step 5: Publish self-contained MCP server
-Write-Host "Step 5: Publishing MCP Server (self-contained, single-file)..." -ForegroundColor Cyan
-Write-Host "  Using single-file deployment with native DLL extraction enabled" -ForegroundColor Gray
-Write-Host "  Optimizations: Compression enabled, Trimming disabled, ReadyToRun enabled, Debug symbols disabled" -ForegroundColor Gray
-# The single-file analyzer would add a package to packages.lock.json that depends on the SDK version.
-dotnet publish $projectPath `
-    --configuration Release `
-    --runtime win-x64 `
-    --self-contained true `
-    --output $outputDir `
-    /p:PublishSingleFile=true `
-    /p:IncludeNativeLibrariesForSelfExtract=true `
-    /p:IncludeAllContentForSelfExtract=true `
-    /p:SatelliteResourceLanguages= `
-    /p:EnableCompressionInSingleFile=true `
-    /p:SelfContained=true `
-    /p:PublishTrimmed=false `
-    /p:PublishReadyToRun=true `
-    /p:EnableSingleFileAnalyzer=false `
-    /p:DebugType=none `
-    /p:DebugSymbols=false
-
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "ERROR: Failed to publish MCP Server" -ForegroundColor Red
-    exit 1
-}
-Write-Host "[OK] MCP Server published successfully" -ForegroundColor Green
-Write-Host ""
-
-# Step 5.5: Always apply version suffix to executable
-Write-Host "Step 5.5: Applying version suffix to executable..." -ForegroundColor Cyan
-
-$originalExe = "$outputDir\PbiMcpServerAbisSidecar.exe"
-if (-not (Test-Path $originalExe)) {
-    Write-Host "ERROR: Published executable not found at $originalExe" -ForegroundColor Red
-    exit 1
-}
+# Step 3.5: Determine the version. This happens after the tests, so that a failed test uses up no number,
+# and before the build, because PbiMcpServer.csproj reads the same .version file.
+Write-Host "Step 3.5: Determining version..." -ForegroundColor Cyan
 
 # Determine version to use
 $versionToUse = $null
@@ -322,6 +278,55 @@ if (-not $versionToUse) {
         }
         Write-Host "  Project Version: $versionToUse" -ForegroundColor Green
     }
+}
+Write-Host ""
+
+# Step 4: Build MCP Server
+Write-Host "Step 4: Building MCP Server..." -ForegroundColor Cyan
+dotnet build $projectPath --configuration Release
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "ERROR: Failed to build PbiMcpServer" -ForegroundColor Red
+    exit 1
+}
+Write-Host "[OK] Build completed" -ForegroundColor Green
+Write-Host ""
+
+# Step 5: Publish self-contained MCP server
+Write-Host "Step 5: Publishing MCP Server (self-contained, single-file)..." -ForegroundColor Cyan
+Write-Host "  Using single-file deployment with native DLL extraction enabled" -ForegroundColor Gray
+Write-Host "  Optimizations: Compression enabled, Trimming disabled, ReadyToRun enabled, Debug symbols disabled" -ForegroundColor Gray
+# The single-file analyzer would add a package to packages.lock.json that depends on the SDK version.
+dotnet publish $projectPath `
+    --configuration Release `
+    --runtime win-x64 `
+    --self-contained true `
+    --output $outputDir `
+    /p:PublishSingleFile=true `
+    /p:IncludeNativeLibrariesForSelfExtract=true `
+    /p:IncludeAllContentForSelfExtract=true `
+    /p:SatelliteResourceLanguages= `
+    /p:EnableCompressionInSingleFile=true `
+    /p:SelfContained=true `
+    /p:PublishTrimmed=false `
+    /p:PublishReadyToRun=true `
+    /p:EnableSingleFileAnalyzer=false `
+    /p:DebugType=none `
+    /p:DebugSymbols=false
+
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "ERROR: Failed to publish MCP Server" -ForegroundColor Red
+    exit 1
+}
+Write-Host "[OK] MCP Server published successfully" -ForegroundColor Green
+Write-Host ""
+
+# Step 5.5: Always apply version suffix to executable
+Write-Host "Step 5.5: Applying version suffix to executable..." -ForegroundColor Cyan
+
+$originalExe = "$outputDir\PbiMcpServerAbisSidecar.exe"
+if (-not (Test-Path $originalExe)) {
+    Write-Host "ERROR: Published executable not found at $originalExe" -ForegroundColor Red
+    exit 1
 }
 
 # Create versioned executable and replace the original
@@ -479,10 +484,10 @@ Write-Host ""
 if (-not $SkipMcpb) {
     Write-Host "Step 7: Building .mcpb packages..." -ForegroundColor Cyan
     
-    # Use the same version that was used for the executable in Step 5.5
+    # Use the same version that was used for the executable (Step 3.5)
     # This ensures package manifest version matches the executable version
     if (-not $versionToUse) {
-        Write-Host "  WARNING: Version not determined in Step 5.5" -ForegroundColor Yellow
+        Write-Host "  WARNING: Version not determined in Step 3.5" -ForegroundColor Yellow
         Write-Host "  Falling back to project version..." -ForegroundColor Yellow
         $projectVersion = if ($Version) { $Version } else { Get-ProjectVersion -ProjectPath $projectPath }
         
@@ -491,7 +496,7 @@ if (-not $SkipMcpb) {
             Write-Host "  Using default version: 1.0.0.0" -ForegroundColor Yellow
             $versionToUse = "1.0.0.0"
         } else {
-            # Ensure version has 4 parts (normalize like in Step 5.5)
+            # Ensure version has 4 parts (normalize like in Step 3.5)
             $versionParts = $projectVersion -split '\.'
             if ($versionParts.Length -eq 3) {
                 $versionToUse = "$projectVersion.0"
@@ -506,7 +511,7 @@ if (-not $SkipMcpb) {
         }
     }
     
-    # Use versionToUse for consistency (matches executable version from Step 5.5)
+    # Use versionToUse for consistency (matches executable version from Step 3.5)
     $packageVersion = $versionToUse
     Write-Host "  Package Version: $packageVersion (matches executable version)" -ForegroundColor Green
     

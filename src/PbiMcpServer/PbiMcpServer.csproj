@@ -9,7 +9,11 @@
     <RootNamespace>PbiMcpServer</RootNamespace>
     <Copyright>Copyright (C) 2024 ABIS B.V.</Copyright>
     <Authors>ABIS B.V.</Authors>
-    <Version>2.1.0.4</Version>
+    <!-- The version comes from the .version file in the root of the repository. Change it there, not here. -->
+    <VersionFileText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../.version'))</VersionFileText>
+    <VersionFileBase>$([System.Text.RegularExpressions.Regex]::Match($(VersionFileText), 'BaseVersion\W+([\d.]+)').Groups[1].Value)</VersionFileBase>
+    <VersionFileBuild>$([System.Text.RegularExpressions.Regex]::Match($(VersionFileText), 'BuildNumber\W+(\d+)').Groups[1].Value)</VersionFileBuild>
+    <Version>$(VersionFileBase).$(VersionFileBuild)</Version>
     <!-- Report known vulnerabilities in indirect packages too, not only in the ones listed below. -->
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
