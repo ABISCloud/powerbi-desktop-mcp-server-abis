@@ -8,9 +8,11 @@ The Power BI Desktop MCP Server is an open-source bridge between Power BI Deskto
 
 We are BI engineers at [ABIS](https://abis-cloud.nl) and [DBI Analytics](https://dbi-analytics.de/) in Munich. We built this for our own daily work, and we are opening it up because it gets better with every person who uses it, breaks it and improves it. **You are very welcome here**, whether you want to try it, report a bug or build the next tool with us. 👋
 
-- 🎥 **See it in action:** [Getting started in 10 minutes with agentic BI](https://www.youtube.com/watch?v=Xmu1JnsQdB4)
+- 🎥 **See it in action:** [Managed Agentic Power BI Service by DBI Analytics](https://www.youtube.com/watch?v=lo-qPdlR8ww) · more on the [DBI Analytics YouTube channel](https://www.youtube.com/@DBIAnalytics)
 - 📦 **Version:** 2.1.0 · **License:** [AGPL-3.0](LICENSE)
-- 🪟 **Windows only**, like Power BI Desktop itself. You need Windows to use it, to build it and to run its tests.
+- 🪟 **Windows only**, like Power BI Desktop itself. You need Windows to use it and to build the executable.
+- 🌱 **Add-on:** [ABIS Cloud](https://abis-cloud.nl) adds a knowledge graph, data lineage and audit trails on top. [Free trial for early adopters](#-free-trial-for-early-adopters), on request
+- 🤝 **Service partner:** [DBI Analytics](https://dbi-analytics.de/en) for Power BI and Fabric projects. See [when to contact them](#-service-partner-dbi-analytics)
 
 ## 🌟 What you can do with it
 
@@ -129,15 +131,40 @@ The server runs on your machine and talks to the Analysis Services instance that
 
 Found a security problem? Please report it privately: see [docs/SECURITY.md](docs/SECURITY.md).
 
-## 🌱 Part of the ABIS vision
+## 🌱 ABIS: the add-on that fits on top
 
-This server is the foundation of **[ABIS](https://abis-cloud.nl)** (Artificial Business Intelligence Services): AI that helps with modelling, governance, documentation and refactoring across a whole BI landscape, not just one file.
+**[ABIS Cloud: Power BI MCP server with knowledge graph, data lineage and audit trails](https://abis-cloud.nl)** is the add-on built for this server. This server works on the one model you have open. ABIS (Artificial Business Intelligence Services) adds what a whole BI landscape needs.
 
-**You do not need ABIS to use this server.** It is complete without it: no account, no license key, no cloud service. ABIS is the next step on top, for when one model becomes many: lineage across models, governance rules and documentation for entire BI landscapes. When ABIS Desktop runs on the same machine, the server finds it and a few extra features switch on, such as storing best-practice findings in an ABIS workspace.
+### What does ABIS add?
 
-One limit without ABIS today: a tool result larger than 300 KB is not returned. Ask for less at a time, for example one table instead of the whole model.
+- 🕸️ **A knowledge graph** of your models, reports and sources, so an assistant can answer "what breaks if I change this?"
+- 🧬 **Data lineage** across models, not only inside one file.
+- 📜 **Audit trails and governance rules** for every change an assistant makes, designed with the EU AI Act in mind.
+- 🏠 **Self-hosted.** ABIS Desktop runs on your own machine, next to Power BI Desktop.
 
-Curious where this is going? Have a look at [abis-cloud.nl](https://abis-cloud.nl), or just ask us.
+### How does it work with this server?
+
+There is nothing to set up. When ABIS Desktop runs on the same machine, this server finds it by itself and extra features switch on: best-practice findings are stored in an ABIS workspace, and a tool result larger than 300 KB is saved to a file there, where your assistant can read it.
+
+### Do I need ABIS?
+
+No. This server is complete without it: no account, no license key, no cloud service. One limit without ABIS today: a tool result larger than 300 KB is not returned at all. Ask for less at a time, for example one table instead of the whole model.
+
+### 🎁 Free trial for early adopters
+
+ABIS is available by invite and on request. Early adopters get a free trial: ask for it through the form on **[abis-cloud.nl](https://abis-cloud.nl/#free-trial)**, or write to [dave@abis-cloud.nl](mailto:dave@abis-cloud.nl?subject=ABIS%20early-adopter%20trial). Tell us in a line or two what you work on, and we will get back to you.
+
+## 🤝 Service partner: DBI Analytics
+
+**[DBI Analytics: Power BI, Microsoft Fabric and agentic BI consulting from Munich](https://dbi-analytics.de/en)** is the service partner of this project. The team works with this server every day and builds reporting for companies in Germany, Austria and Switzerland.
+
+### When should I contact DBI Analytics?
+
+- 📊 You need people for a BI project: Power BI models and reports, Microsoft Fabric, Snowflake.
+- 🤖 You want AI assistants in your BI team's daily work, with rules for what they may change.
+- 🧭 You want a second opinion on a model before it grows.
+
+For a service request, book a free first call on [dbi-analytics.de](https://dbi-analytics.de/en). Bugs and ideas for this server belong in the [issues](https://github.com/ABISCloud/powerbi-desktop-mcp-server-abis/issues), where everyone can see them.
 
 ## 🛠️ Build from source
 

@@ -121,6 +121,13 @@ Read these before rolling the build out.
 
 ### Open-source preparation
 
+- **`README.md` presents ABIS as the add-on.** The section "ABIS: the add-on that fits on top" says what
+  ABIS adds, that this server needs no ABIS, and how early adopters ask for a free trial: through the form
+  on [abis-cloud.nl](https://abis-cloud.nl) or by email.
+- **`README.md` names DBI Analytics as the service partner.** The section "Service partner: DBI Analytics"
+  says when to contact [dbi-analytics.de](https://dbi-analytics.de/en) for BI projects. Bugs and ideas stay in the issues.
+- **`README.md` links a video that plays.** The old "See it in action" video is private on YouTube. The link now
+  goes to the public video "Managed Agentic Power BI Service" of the DBI Analytics channel, and the channel is linked too.
 - **A fresh clone ends with 0 failed tests on Windows.** The four report fixtures that existed only on a
   developer machine are committed; they hold made-up names only. The graph tests use a new made-up sample,
   `crystal_report_sample.json`, and no longer write a file into the source folder. The twelve
