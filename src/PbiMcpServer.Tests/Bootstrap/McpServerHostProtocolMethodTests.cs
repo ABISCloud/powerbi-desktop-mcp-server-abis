@@ -55,6 +55,30 @@ public class McpServerHostProtocolMethodTests
         Assert.Empty(json.GetProperty("result").EnumerateObject());
     }
 
+    /// <summary>
+    /// The initialize answer is what a client shows as the server's name and version. It used to say
+    /// "abis-analyst-architect", version "3.0.0.0", and name another vendor's server.
+    /// </summary>
+    [Fact(Timeout = 10000)]
+    public async Task Initialize_ReportsThisProductsNameAndTheAssemblyVersion()
+    {
+        var init = Serialize(await Send(CreateHost(), "initialize",
+            @"{""protocolVersion"":""2025-06-18"",""capabilities"":{},""clientInfo"":{""name"":""test"",""version"":""1""}}"));
+        var info = init.GetProperty("result").GetProperty("serverInfo");
+
+        Assert.Equal("powerbi-desktop-mcp-server-abis", info.GetProperty("name").GetString());
+        Assert.Equal("Power BI Desktop MCP Server", info.GetProperty("title").GetString());
+
+        var assemblyVersion = typeof(McpServerHost).Assembly.GetName().Version!;
+        Assert.Equal(
+            $"{assemblyVersion.Major}.{assemblyVersion.Minor}.{assemblyVersion.Build}",
+            info.GetProperty("version").GetString());
+        Assert.NotEqual("0.0.0", info.GetProperty("version").GetString());
+
+        Assert.DoesNotContain("Maxim", info.GetRawText(), StringComparison.OrdinalIgnoreCase);
+        Assert.False(info.TryGetProperty("complementaryServers", out _));
+    }
+
     [Fact(Timeout = 10000)]
     public async Task AdvertisedLoggingCapability_IsBackedByASetLevelHandler()
     {

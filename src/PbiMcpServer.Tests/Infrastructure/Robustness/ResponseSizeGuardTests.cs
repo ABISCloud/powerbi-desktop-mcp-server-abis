@@ -81,7 +81,12 @@ public class ResponseSizeGuardTests
                 graphId: null,
                 logger: null));
 
-        Assert.Contains("Cannot save oversize response", ex.Message, StringComparison.Ordinal);
+        // Without ABIS the message has to say what happened, what to do, and where the limit goes away.
+        Assert.StartsWith("The result of 'run_dmv' is too large to return in one answer", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("limit 300 KB", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("Ask for less at a time", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("ABIS Desktop", ex.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("workspaceId", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]

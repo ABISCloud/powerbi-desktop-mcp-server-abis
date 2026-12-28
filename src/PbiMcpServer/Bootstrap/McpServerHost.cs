@@ -97,6 +97,22 @@ public class McpServerHost : IMcpSamplingClient
     };
 
     private const string SidecarServerName = "pbidesktop-tom-sidecar";
+
+    /// <summary>What the server calls itself in the initialize answer. Clients show this to the user.</summary>
+    internal const string ServerName = "powerbi-desktop-mcp-server-abis";
+    internal const string ServerTitle = "Power BI Desktop MCP Server";
+
+    /// <summary>
+    /// Major.Minor.Patch of this assembly (the Version in PbiMcpServer.csproj), so the number a client
+    /// shows cannot drift from the build.
+    /// </summary>
+    internal static readonly string ServerVersion = ReadServerVersion();
+
+    private static string ReadServerVersion()
+    {
+        var version = typeof(McpServerHost).Assembly.GetName().Version;
+        return version == null ? "0.0.0" : $"{version.Major}.{version.Minor}.{version.Build}";
+    }
     private const string TraceEndpoint = "/mcp/trace";
     private const string BillingCurrency = "EUR";
     private const string BillingUnit = "per_call";
@@ -762,13 +778,13 @@ public class McpServerHost : IMcpSamplingClient
                 },
                 serverInfo = new
                 {
-                    name = "abis-analyst-architect",
-                    version = "3.0.0.0", // 4-part version: Major.Minor.Patch.Build - Major version bump for repositioning
+                    name = ServerName,
+                    title = ServerTitle,
+                    version = ServerVersion,
                     vendor = "ABIS",
                     agentType = "abis-analyst-architect", // ABIS naming convention: abis-{style}
                     manifestVersion = "1.0.0",
-                    description = "ABIS Analyst & Architect Agent - Specialized in analysis, recommendations, and architectural guidance. Works alongside Maxim's Power BI MCP server.",
-                    complementaryServers = new[] { "powerbi-mcp-server-maxim" }
+                    description = "Reads, queries, checks and changes the model that is open in Power BI Desktop. Works on its own. ABIS Desktop adds a knowledge graph, data lineage and audit trails on top."
                 }
             }
         };
@@ -777,8 +793,8 @@ public class McpServerHost : IMcpSamplingClient
         {
             await _logger.LogInfoAsync("SENDING: initialize response");
             await _logger.LogInfoAsync("  Protocol Version: 2025-06-18");
-            await _logger.LogInfoAsync("  Server Name: abis-analyst-architect");
-            await _logger.LogInfoAsync($"  Server Version: 3.0.0.0");
+            await _logger.LogInfoAsync($"  Server Name: {ServerName}");
+            await _logger.LogInfoAsync($"  Server Version: {ServerVersion}");
             await _logger.LogInfoAsync("  Agent Type: abis-analyst-architect (ABIS Analyst & Architect Agent)");
             await _logger.LogInfoAsync($"  Capabilities: tools ({toolsDict.Count}), resources (10), logging");
         }
@@ -1996,7 +2012,7 @@ public class McpServerHost : IMcpSamplingClient
         var hasStaleConfig = staleConfig?.PowerBi?.Port != null;
         var errorMessage = hasStaleConfig
             ? $"Connection failed. Cached .pbiagent-config.json has port {staleConfig!.PowerBi!.Port} but it is no longer responding — Power BI Desktop may have restarted on a different port. Please confirm: should I rediscover the connection (run 'pbi_connect') or is Power BI Desktop not running?"
-            : "No connection available. No .pbiagent-config.json found. Please run the PBIAGENT#000 bootstrap to establish and cache a connection, or use 'pbi_connect' to connect manually.";
+            : "No Power BI Desktop model is connected. Open a .pbix file in Power BI Desktop, wait until the model has loaded, then call 'pbi_connect'. (With ABIS: the PBIAGENT#000 bootstrap connects and caches the connection.)";
 
         if (_logger != null)
         {
@@ -2027,14 +2043,14 @@ public class McpServerHost : IMcpSamplingClient
                     {
                         "Run 'pbi_connect' to rediscover and reconnect",
                         "Verify Power BI Desktop is running with the same .pbix file",
-                        "Run PBIAGENT#000 bootstrap to re-establish and cache the connection"
+                        "With ABIS: run the PBIAGENT#000 bootstrap to cache the new connection"
                     }
                     : new[]
                     {
-                        "Run PBIAGENT#000 bootstrap to establish and cache a connection",
-                        "Or use 'pbi_connect' to connect manually",
-                        "Use 'list_ports' to discover available Power BI instances",
-                        "Ensure Power BI Desktop is running with a model open"
+                        "Open a .pbix file in Power BI Desktop and wait until the model has loaded",
+                        "Call 'pbi_connect' to connect",
+                        "Use 'list_ports' to see the open Power BI Desktop models",
+                        "With ABIS: run the PBIAGENT#000 bootstrap to connect and cache the connection"
                     }
             }
         };

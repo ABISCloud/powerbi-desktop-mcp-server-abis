@@ -121,6 +121,15 @@ Read these before rolling the build out.
 
 ### Open-source preparation
 
+- **Clearer answers when the server runs without ABIS Desktop.**
+  - A tool result larger than 300 KB used to fail with "Cannot save oversize response: ABIS workspace context
+    unavailable". The error now gives the size and the limit, says to ask for less at a time, and says that
+    ABIS Desktop saves such results to a file.
+  - A tool called before a model is connected used to answer "run the PBIAGENT#000 bootstrap". The error now
+    starts with what to do: open a `.pbix` file and call `pbi_connect`. The ABIS bootstrap is named after that.
+  - The server used to introduce itself to the MCP client as `abis-analyst-architect`, version `3.0.0.0`,
+    "works alongside Maxim's Power BI MCP server". It now reports `powerbi-desktop-mcp-server-abis`, the title
+    "Power BI Desktop MCP Server" and the version of the build (major.minor.patch, from `PbiMcpServer.csproj`).
 - **`README.md` presents ABIS as the add-on.** The section "ABIS: the add-on that fits on top" says what
   ABIS adds, that this server needs no ABIS, and how early adopters ask for a free trial: through the form
   on [abis-cloud.nl](https://abis-cloud.nl) or by email.

@@ -102,6 +102,10 @@ public class McpServerHostAutoConnectTests : IDisposable
         // connect_model is a removed/deprecated tool name (see MCP_LIVE_MODEL_AUDIT.md, finding L1) --
         // this guidance must point at the real, callable replacement instead.
         Assert.Contains("pbi_connect", message);
+        // A user without ABIS reads this too: the plain step comes first, the ABIS bootstrap after it.
+        Assert.StartsWith("No Power BI Desktop model is connected. Open a .pbix file", message);
+        Assert.True(message.IndexOf("pbi_connect", StringComparison.Ordinal) < message.IndexOf("PBIAGENT#000", StringComparison.Ordinal));
+        Assert.DoesNotContain(".pbiagent-config.json", message);
     }
 
     [Fact(Timeout = 10000)]

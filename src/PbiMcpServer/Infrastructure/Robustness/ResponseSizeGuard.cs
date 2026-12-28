@@ -54,9 +54,13 @@ public static class ResponseSizeGuard
 
         if (string.IsNullOrWhiteSpace(workspaceId))
         {
+            // No ABIS workspace: nothing can take the file, so say what the user can do instead.
             throw new InvalidOperationException(
-                "Cannot save oversize response: ABIS workspace context unavailable. " +
-                "Connect ABIS workspace or pass workspaceId in arguments.");
+                $"The result of '{toolName}' is too large to return in one answer " +
+                $"({responseSizeKB} KB, limit {MaxResponseSizeBytes / 1024} KB). " +
+                "Ask for less at a time, for example one table, fewer rows or a narrower scope. " +
+                "With ABIS Desktop running, a result of this size is saved to a file in the ABIS workspace instead " +
+                "(https://abis-cloud.nl).");
         }
 
         if (logger != null)
