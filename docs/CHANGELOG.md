@@ -8,6 +8,13 @@ Entries marked *(plan #n)* refer to an item in the maintainers' work plan.
 
 ## [Unreleased]
 
+- **The files that `BUILD_ALL.ps1` writes into `dist` are no longer in the repository.** Four of them
+  (`LICENSE.txt`, `LICENSE_EXCEPTION.md`, `README.txt`, `mcp.json.example`) had been committed with the 2.1.0.15
+  release. Every build deletes and rewrites them, so `dist/` is now in `.gitignore`.
+- **`README.md` says to download the `.zip` file of a release**, which is how the executable is published.
+- **`docs/CONTRIBUTING.md`: a release goes to `main` through a pull request.** `main` is protected by a ruleset:
+  changes need a pull request and a green build.
+
 ## [2.1.0.15] - 2026-12-28
 
 Changes since build 2.1.0.13. This is the first batch of the weakness fix plan ("step A"): small,

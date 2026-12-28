@@ -10,6 +10,7 @@
 # Build output
 bin/
 obj/
+dist/
 *.binlog
 
 # Binaries and packages: publish these as GitHub Release assets, never commit them

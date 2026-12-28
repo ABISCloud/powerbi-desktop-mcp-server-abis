@@ -1,8 +1,0 @@
-﻿{
-  "mcpServers": {
-    "powerbi-desktop-mcp-server-abis-sidecar": {
-      "command": "C:\\Program Files\\PowerBI-MCP\\PbiMcpServerAbisSidecar.exe",
-      "args": []
-    }
-  }
-}
