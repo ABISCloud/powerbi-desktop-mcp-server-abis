@@ -1,0 +1,22 @@
+{
+  "name": "a_child",
+  "position": {
+    "x": 5,
+    "y": 505,
+    "z": 3001,
+    "width": 100,
+    "height": 50
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    }
+  },
+  "parentGroupName": "g_group",
+  "howCreated": "InsertVisualButton"
+}

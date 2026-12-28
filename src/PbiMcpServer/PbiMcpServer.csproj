@@ -1,0 +1,97 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PbiMcpServerAbisSidecar</AssemblyName>
+    <RootNamespace>PbiMcpServer</RootNamespace>
+    <Copyright>Copyright (C) 2024 ABIS B.V.</Copyright>
+    <Authors>ABIS B.V.</Authors>
+    <Version>2.1.0.4</Version>
+    <!-- Report known vulnerabilities in indirect packages too, not only in the ones listed below. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <!-- packages.lock.json records the exact version and hash of every package. Commit it when it changes. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- BUILD_ALL.ps1 publishes for win-x64. Without this line that publish would rewrite the lock file. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!-- Expose internal helpers (sanitizer culture checks, port normalization, save-error message builder)
+       to the test project without widening the public API surface. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>PbiMcpServer.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AnalysisServices.NetCore.retail.amd64" Version="19.80.0" />
+    <PackageReference Include="Microsoft.AnalysisServices.AdomdClient.NetCore.retail.amd64" Version="19.80.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
+    <PackageReference Include="ClosedXML" Version="0.104.1" />
+    <PackageReference Include="JsonSchema.Net" Version="7.4.0" />
+    <!-- Security pins. No code here uses these two packages directly: ClosedXML brings in
+         System.IO.Packaging 8.0.0 and the Analysis Services libraries bring in an old
+         Microsoft.Identity.Client, both with known advisories. Remove a pin once the package
+         that needs it asks for a patched version itself. -->
+    <PackageReference Include="System.IO.Packaging" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.61.3" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <!-- Exclude all satellite assemblies (localization resources) -->
+    <!-- This prevents inclusion of language folders (ar, bg, ca, cs, da, de, el, es, et, eu, fi, fr, gl, he, hi, hr, etc.) -->
+    <SatelliteResourceLanguages></SatelliteResourceLanguages>
+  </PropertyGroup>
+  
+  <!-- Explicitly exclude satellite assemblies from publish -->
+  <ItemGroup>
+    <SatelliteResource Remove="@(SatelliteResource)" />
+  </ItemGroup>
+
+  <!-- Include ILLink descriptors to preserve types needed for JSON serialization when trimming -->
+  <ItemGroup>
+    <TrimmerRootDescriptor Include="ILLink.Descriptors.xml" />
+  </ItemGroup>
+
+  <!-- Include template files for AutoDoc -->
+  <ItemGroup>
+    <None Update="Templates\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Graph\Hints\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Embed AutoDoc metadata/config/rules so runtime never depends on file paths -->
+  <ItemGroup>
+    <EmbeddedResource Include="Services\Documentation\Metadata\autodoc_enrichment_config.json">
+      <LogicalName>PbiMcpServer.Assets.Metadata.autodoc_enrichment_config.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Services\Documentation\Metadata\business_semantics.json">
+      <LogicalName>PbiMcpServer.Assets.Metadata.business_semantics.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Services\Documentation\Metadata\domain_documentation.json">
+      <LogicalName>PbiMcpServer.Assets.Metadata.domain_documentation.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Config\powerquery-context-rules.json">
+      <LogicalName>PbiMcpServer.Config.powerquery-context-rules.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Config\BPARules.json">
+      <LogicalName>PbiMcpServer.Config.BPARules.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\Schemas\reportThemeSchema-2.153.json">
+      <LogicalName>PbiMcpServer.Assets.Schemas.reportThemeSchema-2.153.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
+

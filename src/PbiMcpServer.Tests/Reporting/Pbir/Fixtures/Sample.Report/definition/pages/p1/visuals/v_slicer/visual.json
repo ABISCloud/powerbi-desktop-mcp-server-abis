@@ -1,0 +1,42 @@
+{
+  "name": "v_slicer",
+  "position": {
+    "x": 10.123456,
+    "y": 20.987654,
+    "z": 1000,
+    "width": 200,
+    "height": 100,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Sales.Region",
+              "nativeQueryRef": "Region",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "syncGroup": {
+      "groupName": "Region",
+      "fieldChanges": true
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "config": "{\"version\":\"5.67\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.55\",\"type\":2},\"customTheme\":{\"name\":\"Custom123.json\",\"version\":\"5.55\",\"type\":1}},\"activeSectionIndex\":1,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"exportDataMode\":1}}",
+  "filters": "[{\"name\":\"rf1\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Sales\"}},\"Property\":\"Region\"}},\"type\":\"Categorical\",\"howCreated\":1}]",
+  "layoutOptimization": 0,
+  "publicCustomVisuals": [],
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Overview",
+      "displayOption": 1,
+      "filters": "[{\"name\":\"pf1\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Date\"}},\"Property\":\"Year\"}},\"type\":\"Categorical\",\"howCreated\":1}]",
+      "height": 720,
+      "name": "p1",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"a_child\",\"layouts\":[{\"id\":0,\"position\":{\"x\":5,\"y\":505,\"z\":3001,\"width\":100,\"height\":50}},{\"id\":1,\"position\":{\"x\":0,\"y\":10,\"z\":0,\"width\":320,\"height\":80,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"objects\":{\"general\":[{\"properties\":{}}]}},\"parentGroupName\":\"g_group\",\"howCreated\":\"InsertVisualButton\"}",
+          "filters": "[]",
+          "height": 50,
+          "width": 100,
+          "x": 5,
+          "y": 505,
+          "z": 3001
+        },
+        {
+          "config": "{\"name\":\"g_group\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":500,\"z\":3000,\"width\":300,\"height\":100,\"tabOrder\":3000}}],\"singleVisualGroup\":{\"displayName\":\"Group 1\",\"groupMode\":0,\"isHidden\":true}}",
+          "height": 100,
+          "width": 300,
+          "x": 0,
+          "y": 500,
+          "z": 3000
+        },
+        {
+          "config": "{\"name\":\"v_slicer\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10.123456,\"y\":20.987654,\"z\":1000,\"width\":200,\"height\":100,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Sales.Region\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sales\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Region\"},\"Name\":\"Sales.Region\",\"NativeReferenceName\":\"Region\"}]},\"drillFilterOtherVisuals\":true,\"syncGroup\":{\"groupName\":\"Region\",\"fieldChanges\":true}}}",
+          "filters": "[]",
+          "height": 100,
+          "width": 200,
+          "x": 10.12,
+          "y": 20.99,
+          "z": 1000
+        },
+        {
+          "config": "{\"name\":\"v_table\",\"layouts\":[{\"id\":0,\"position\":{\"x\":300,\"y\":20,\"z\":2000,\"width\":600,\"height\":400,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Sum(Sales.Amount)\"},{\"queryRef\":\"Sales.Rgn\"},{\"queryRef\":\"Sales.Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sales\",\"Type\":0}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Amount\"}},\"Function\":0},\"Name\":\"Sum(Sales.Amount)\",\"NativeReferenceName\":\"Sum of Amount\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Region\"},\"Name\":\"Sales.Rgn\",\"NativeReferenceName\":\"Region\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total\"},\"Name\":\"Sales.Total\",\"NativeReferenceName\":\"Total\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total\"}}}]},\"hasDefaultSort\":true,\"columnProperties\":{\"Sum(Sales.Amount)\":{\"displayName\":\"Amount\"},\"Sales.Region\":{\"displayName\":\"Area\"}},\"objects\":{\"values\":[{\"properties\":{\"backColor\":{\"solid\":{\"color\":{\"expr\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Sales\"}},\"Property\":\"Flag\"}}}}}}}]}}}",
+          "filters": "[{\"name\":\"vf1\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Sales\"}},\"Property\":\"Amount\"}},\"type\":\"Advanced\",\"howCreated\":0}]",
+          "height": 400,
+          "width": 600,
+          "x": 300,
+          "y": 20,
+          "z": 2000
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "config": "{\"relationships\":[{\"source\":\"v_line\",\"target\":\"v_other\",\"type\":1}],\"visibility\":1}",
+      "displayName": "Trend",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720,
+      "name": "p2",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"v_line\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":500,\"height\":300}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Date.Date.Variation.Date Hierarchy.Year\"}],\"Y\":[{\"queryRef\":\"Sales.Total\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Date\",\"Type\":0},{\"Name\":\"s\",\"Entity\":\"Sales\",\"Type\":0}],\"Select\":[{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"Date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Year\"},\"Name\":\"Date.Date.Variation.Date Hierarchy.Year\",\"NativeReferenceName\":\"Date Year\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Total\"},\"Name\":\"Sales.Total\",\"NativeReferenceName\":\"Total\"}]},\"queryFieldParametersByRole\":{\"Y\":[{\"index\":0,\"length\":1,\"expr\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Selector\"}},\"Property\":\"Selector\"}}}]},\"columnProperties\":{\"Date.Date\":{\"displayName\":\"Year\"}}}}",
+          "filters": "[]",
+          "height": 300,
+          "width": 500,
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "config": "{}",
+      "displayName": "Extra",
+      "displayOption": 2,
+      "filters": "[]",
+      "height": 720,
+      "name": "p3",
+      "ordinal": 2,
+      "visualContainers": [],
+      "width": 1280
+    }
+  ],
+  "theme": "Custom123.json"
+}

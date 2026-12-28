@@ -1,0 +1,16 @@
+{
+  "id": 0,
+  "resourcePackages": [],
+  "config": "{\"version\":\"5.43\",\"themeCollection\":{}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Overview",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": []
+    }
+  ]
+}

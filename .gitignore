@@ -1,0 +1,79 @@
+# IDE
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+bin/
+obj/
+*.binlog
+
+# Binaries and packages: publish these as GitHub Release assets, never commit them
+*.exe
+*.dll
+*.pdb
+*.msi
+*.cab
+*.zip
+*.7z
+*.mcpb
+*.nupkg
+*.snupkg
+
+# Test output
+TestResults/
+test-output/
+test-results*.txt
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# Logs, caches and temporary files
+*.log
+*.cache
+*.tmp
+*.temp
+*.swp
+*.bak
+*~
+
+# Generated reports and diagnostics
+diagnosis/
+reports/
+output/
+*.html
+
+# Power BI content can hold customer data
+*.pbix
+*.pbit
+*.pbip
+*.bim
+*.abf
+
+# JSON is ignored by default because exports and metadata can hold customer data.
+# Every JSON file the build or the tests need is listed here.
+*.json
+!src/PbiMcpServer/Assets/Graph/Hints/*.json
+!src/PbiMcpServer/Assets/Schemas/reportThemeSchema-*.json
+!src/PbiMcpServer/Config/*.json
+!src/PbiMcpServer/Services/Documentation/Metadata/*.json
+!src/PbiMcpServer.Tests/Capabilities/Graph/Fixtures/*.json
+!src/PbiMcpServer.Tests/Reporting/Write/Fixtures/*.json
+!src/PbiMcpServer.Tests/Reporting/Pbir/Fixtures/**/*.json
+!packages.lock.json
+
+# Secrets
+.env
+.env.*
+*.pfx
+*.snk
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

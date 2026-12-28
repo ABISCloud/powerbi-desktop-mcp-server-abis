@@ -1,0 +1,71 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Explicitly declare text files with LF line endings
+*.cs text eol=lf
+*.csproj text eol=lf
+*.sln text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.config text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.props text eol=lf
+*.targets text eol=lf
+*.nuspec text eol=lf
+
+# Scripts - keep native line endings for PowerShell on Windows
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts need LF
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Web files
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.jsx text eol=lf
+
+# Binary files - do not modify
+*.exe binary
+*.dll binary
+*.pdb binary
+*.msi binary
+*.cab binary
+*.zip binary
+*.7z binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.mcpb binary
+*.nupkg binary
+*.snupkg binary
+
+# Denote all files that are truly binary and should not be modified
+*.wixpdb binary
+*.wixobj binary
+
+
+# Internal material: stays in the private repository, left out of `git archive` (the public copy)
+/.cursor/** export-ignore
+/dist/** export-ignore
+/docs/plans/** export-ignore
+/docs/ABIS_BRIDGE_COMMUNICATION.md export-ignore
+/docs/MCP_CAPABILITIES.md export-ignore
+/docs/MCP_LIVE_MODEL_AUDIT.md export-ignore
+/docs/MCP_SERVER_TEST_PLAYBOOK.md export-ignore
+/tools/CrystalMetadataSidecar/** export-ignore
+/tools/CrystalMetadataSidecar.Tests/** export-ignore
+/src/PbiMcpServer/Assets/Schemas/sample_metadata/** export-ignore
+/BUILD_ALL.ps1 text eol=crlf

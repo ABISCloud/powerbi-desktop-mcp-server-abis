@@ -1,0 +1,81 @@
+{
+  "schemaName": "crystal-rpt-v1",
+  "nodeIdentityField": "Name",
+  "typeDiscriminators": [
+    "Kind"
+  ],
+  "externalIdentity": {
+    "Field": "{ConnectionInfo.database}.{Table.name}.{this.name}",
+    "Table": "{ConnectionInfo.database}.{this.name}",
+    "Parameter": "{Report.name}#{this.name}"
+  },
+  "expressionFields": [
+    {
+      "path": "$.Formulas[*].Text",
+      "tokens": [
+        {
+          "regex": "\\{([^?@}][^}]*)\\}",
+          "resolves": "Field",
+          "edge": "REFERENCES_FIELD"
+        },
+        {
+          "regex": "\\{\\?([^}]+)\\}",
+          "resolves": "Parameter",
+          "edge": "REFERENCES_PARAM"
+        },
+        {
+          "regex": "\\{@([^}]+)\\}",
+          "resolves": "Formula",
+          "edge": "CALLS_FORMULA"
+        }
+      ]
+    },
+    {
+      "path": "$.ReportObjects[*].DataSource",
+      "tokens": [
+        {
+          "regex": "\\{([^?@}][^}]*)\\}",
+          "resolves": "Field",
+          "edge": "RENDERS_FIELD"
+        },
+        {
+          "regex": "\\{@([^}]+)\\}",
+          "resolves": "Formula",
+          "edge": "RENDERS_FORMULA"
+        }
+      ]
+    },
+    {
+      "path": "$.ReportObjects[*].Section",
+      "foreignKey": {
+        "targetPath": "$.Sections[*].Name",
+        "edge": "IN_SECTION"
+      }
+    },
+    {
+      "path": "$.Subreports[*].LinkedFields[*].MasterField",
+      "tokens": [
+        {
+          "regex": "\\{([^?@}][^}]*)\\}",
+          "resolves": "Field",
+          "edge": "FROM_FIELD"
+        }
+      ]
+    },
+    {
+      "path": "$.Metadata.RecordSelectionFormula",
+      "tokens": [
+        {
+          "regex": "\\{([^?@}][^}]*)\\}",
+          "resolves": "Field",
+          "edge": "FILTER_FIELD"
+        },
+        {
+          "regex": "\\{\\?([^}]+)\\}",
+          "resolves": "Parameter",
+          "edge": "FILTER_PARAM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# EditorConfig helps maintain consistent coding styles
+# https://editorconfig.org
+
+# Top-most EditorConfig file
+root = true
+
+# Default settings for all files - LF line endings (matching .gitattributes)
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# C# files
+[*.cs]
+indent_size = 4
+end_of_line = lf
+
+# C# project files
+[*.csproj]
+indent_size = 2
+end_of_line = lf
+
+# Solution files
+[*.sln]
+indent_size = 4
+end_of_line = lf
+
+# JSON files
+[*.json]
+indent_size = 2
+end_of_line = lf
+
+# XML and config files
+[*.{xml,config,props,targets,nuspec}]
+indent_size = 2
+end_of_line = lf
+
+# Markdown files
+[*.md]
+trim_trailing_whitespace = false
+end_of_line = lf
+
+# YAML files
+[*.{yml,yaml}]
+indent_size = 2
+end_of_line = lf
+
+# Web files
+[*.{html,css,js,ts,tsx,jsx}]
+indent_size = 2
+end_of_line = lf
+
+# PowerShell scripts - CRLF (Windows native, matching .gitattributes)
+[*.{ps1,psm1,psd1}]
+end_of_line = crlf
+indent_size = 4
+
+# Batch files - CRLF (Windows native, matching .gitattributes)
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Shell scripts - LF (Unix native)
+[*.{sh,bash}]
+end_of_line = lf
+
+# Text files
+[*.txt]
+end_of_line = lf
+
+# Makefile (tabs required)
+[Makefile]
+indent_style = tab
+end_of_line = lf
+
+# Git config files
+[.git*]
+end_of_line = lf
+

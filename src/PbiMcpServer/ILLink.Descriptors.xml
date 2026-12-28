@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This file contains ILLink descriptors for preserving types needed for JSON serialization
+  when trimming is enabled. This is required for .NET 8 where reflection-based serialization
+  is disabled by default when trimming.
+-->
+<linker>
+  <!-- Preserve all types in the PbiMcpServer namespace for JSON serialization -->
+  <assembly fullname="PbiMcpServer" preserve="all"/>
+  
+  <!-- Preserve JSON serialization types -->
+  <assembly fullname="System.Text.Json" preserve="all"/>
+  
+  <!-- Preserve MCP contract types -->
+  <assembly fullname="PbiMcpServer" preserve="all">
+    <type fullname="PbiMcpServer.Contracts.*" preserve="all"/>
+  </assembly>
+</linker>
+

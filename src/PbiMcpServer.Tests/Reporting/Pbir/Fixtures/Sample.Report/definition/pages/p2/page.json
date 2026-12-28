@@ -1,0 +1,13 @@
+{
+  "name": "p2",
+  "displayName": "Trend",
+  "displayOption": "FitToPage",
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "v_line",
+      "target": "v_other",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "g_group",
+  "position": {
+    "x": 0,
+    "y": 500,
+    "z": 3000,
+    "width": 300,
+    "height": 100,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Group 1",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

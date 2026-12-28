@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "dimension-dedup-pattern",
+      "tableTypes": ["Dimension"],
+      "severity": "Info",
+      "message": "Dimension deduplication pattern detected (Table.Distinct).",
+      "matchAny": ["table.distinct"],
+      "requireContext": true
+    },
+    {
+      "id": "dimension-index-pattern",
+      "tableTypes": ["Dimension"],
+      "severity": "Info",
+      "message": "Surrogate key pattern detected (Table.AddIndexColumn).",
+      "matchAny": ["table.addindexcolumn"],
+      "requireContext": true
+    },
+    {
+      "id": "fact-filter-recommended",
+      "tableTypes": ["Fact"],
+      "severity": "Medium",
+      "message": "Fact tables should filter rows to reduce load (Table.SelectRows or source-side filters).",
+      "matchAny": ["table.selectcolumns", "table.group"],
+      "mustContainAny": ["table.selectrows", "value.nativequery", "rangeend(", "rangestart("]
+    },
+    {
+      "id": "staging-native-query",
+      "tableTypes": ["Staging"],
+      "severity": "Info",
+      "message": "Native query/connector detected (staging/prep pattern).",
+      "matchAny": ["value.nativequery", "oledb.query", "odbc.query"]
+    },
+    {
+      "id": "bridge-join-pattern",
+      "tableTypes": ["Bridge"],
+      "severity": "Info",
+      "message": "Join pattern detected (bridge/link table).",
+      "matchAny": ["table.join", "table.nestedjoin"]
+    }
+  ]
+}

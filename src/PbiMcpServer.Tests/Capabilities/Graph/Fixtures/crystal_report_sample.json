@@ -1,0 +1,87 @@
+{
+  "ReportName": "Sales by Region",
+  "FilePath": "C:\\Reports\\Sales by Region.rpt",
+  "FileHash": "sha256:0000",
+  "DataSources": [
+    {
+      "Name": "SampleSource",
+      "ConnectionInfo": { "Provider": "SQLOLEDB", "Server": "localhost", "Database": "SampleDb" },
+      "Tables": [
+        {
+          "Name": "dbo.Sales",
+          "Alias": "Sales",
+          "ClassName": "CRQEView",
+          "CommandText": "",
+          "Fields": [
+            { "Name": "ProductId", "Type": "Int32", "Length": 0 },
+            { "Name": "Region", "Type": "String", "Length": 100 },
+            { "Name": "Revenue", "Type": "Decimal", "Length": 0 },
+            { "Name": "OrderDate", "Type": "DateTime", "Length": 0 }
+          ]
+        },
+        {
+          "Name": "dbo.Product",
+          "Alias": "Product",
+          "ClassName": "CRQEView",
+          "CommandText": "",
+          "Fields": [
+            { "Name": "ProductId", "Type": "Int32", "Length": 0 },
+            { "Name": "TargetRevenue", "Type": "Decimal", "Length": 0 }
+          ]
+        }
+      ]
+    }
+  ],
+  "Parameters": [
+    {
+      "Name": "StartDate",
+      "ValueType": "DateTime",
+      "AllowMultipleValues": false,
+      "DefaultValues": [ "2024-01-01T00:00:00" ],
+      "Prompt": "First order date"
+    }
+  ],
+  "Formulas": [
+    {
+      "Name": "RevenueVariance",
+      "Kind": "Formula",
+      "ValueType": "Number",
+      "Text": "{Sales.Revenue} - {Product.TargetRevenue}"
+    },
+    {
+      "Name": "RecordSelectionFormula",
+      "Kind": "RecordSelection",
+      "ValueType": "Boolean",
+      "Text": "{Sales.OrderDate} >= {?StartDate}"
+    }
+  ],
+  "Sections": [
+    { "Name": "GroupHeader1", "Kind": "GroupHeader", "Suppressed": false },
+    { "Name": "Details", "Kind": "Detail", "Suppressed": false }
+  ],
+  "ReportObjects": [
+    { "Name": "fldRegion", "Kind": "Field", "Section": "GroupHeader1", "DataSource": "{Sales.Region}" },
+    { "Name": "fldRevenue", "Kind": "Field", "Section": "Details", "DataSource": "{Sales.Revenue}" },
+    { "Name": "fldVariance", "Kind": "Field", "Section": "Details", "DataSource": "{@RevenueVariance}" }
+  ],
+  "Subreports": [
+    {
+      "Name": "ProductDetail",
+      "FilePath": "ProductDetail.rpt",
+      "Linked": true,
+      "LinkedFields": [
+        { "MasterField": "{Sales.ProductId}", "SubreportField": "{ProductDetail.ProductId}" }
+      ],
+      "LoadError": ""
+    }
+  ],
+  "SqlStatement": "SELECT \"Sales\".\"Region\", \"Sales\".\"Revenue\" FROM \"dbo\".\"Sales\" \"Sales\"",
+  "Metadata": {
+    "HasSavedData": false,
+    "RecordSelectionFormula": "{Sales.OrderDate} >= {?StartDate}",
+    "GroupSelectionFormula": "",
+    "PrintDate": "",
+    "Title": "Sales by Region",
+    "Author": "Sample"
+  }
+}

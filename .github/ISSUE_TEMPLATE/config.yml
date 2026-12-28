@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/ABISCloud/powerbi-desktop-mcp-server-abis/blob/main/docs/SECURITY.md
+    about: Please report security problems privately, not as an issue.

@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove customer data (table names, values, file paths) before you post.
+  - type: input
+    id: version
+    attributes:
+      label: Server version
+      description: The number in the file name of the executable, for example 2.1.0.14
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      placeholder: Claude Desktop, VS Code with GitHub Copilot, ...
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      placeholder: pbi_write_measure
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you asked the assistant, or the tool arguments
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error text or log lines
+      description: Logs are in %LOCALAPPDATA%\PbiMcpServer\Logs
+      render: text

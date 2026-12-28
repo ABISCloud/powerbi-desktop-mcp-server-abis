@@ -1,0 +1,28 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # Fails when packages.lock.json does not match the project files.
+      - run: dotnet restore src/PbiMcpServer.Tests/PbiMcpServer.Tests.csproj --locked-mode
+      - run: dotnet build src/PbiMcpServer.Tests/PbiMcpServer.Tests.csproj --configuration Release --no-restore
+      # Fail when a package has a known vulnerability of any severity, also an indirect one.
+      - name: Check packages for known vulnerabilities
+        shell: pwsh
+        run: |
+          $report = dotnet list src/PbiMcpServer.Tests/PbiMcpServer.Tests.csproj package --vulnerable --include-transitive | Out-String
+          Write-Host $report
+          if ($LASTEXITCODE -ne 0 -or $report -match 'has the following vulnerable packages') { exit 1 }

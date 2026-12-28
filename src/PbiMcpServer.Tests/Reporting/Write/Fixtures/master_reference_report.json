@@ -1,0 +1,62 @@
+{
+  "_readmeNote": "SYNTHETIC / hand-authored fixture, NOT verified against real Power BI Desktop output. See Fixtures/README.md. Used only as a regression baseline for ReportJsonAnalyzer.",
+  "id": 0,
+  "resourcePackages": [],
+  "config": "{\"version\":\"5.43\",\"themeCollection\":{}}",
+  "layoutOptimization": 0,
+  "filters": "[{\"name\":\"ReportLevelFilter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Date\"}},\"Property\":\"Year\"}},\"type\":\"Categorical\"}]",
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Sales Overview",
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "width": 640,
+          "height": 360,
+          "config": "{\"name\":\"table0000000000000001\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":640,\"height\":360,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Product.Category\"},{\"queryRef\":\"Sales.TotalSalesAmount\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"Product\",\"Type\":0},{\"Name\":\"s\",\"Entity\":\"Sales\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"Category\"},\"Name\":\"Product.Category\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"TotalSalesAmount\"},\"Name\":\"Sales.TotalSalesAmount\"}]},\"objects\":{}}}"
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "z": 1,
+          "width": 640,
+          "height": 360,
+          "config": "{\"name\":\"linechart0000000000001\",\"layouts\":[{\"id\":0,\"position\":{\"x\":640,\"y\":0,\"z\":1,\"width\":640,\"height\":360,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Date.Month\"}],\"Y\":[{\"queryRef\":\"Sales.TotalSalesAmount\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Date\",\"Type\":0},{\"Name\":\"s\",\"Entity\":\"Sales\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Month\"},\"Name\":\"Date.Month\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"TotalSalesAmount\"},\"Name\":\"Sales.TotalSalesAmount\"}]},\"objects\":{}}}"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Regional Breakdown",
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "width": 500,
+          "height": 400,
+          "config": "{\"name\":\"piechart00000000000001\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":500,\"height\":400,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"pieChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Customer.Country\"}],\"Y\":[{\"queryRef\":\"Sales.TotalSalesAmount\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Customer\",\"Type\":0},{\"Name\":\"s\",\"Entity\":\"Sales\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Country\"},\"Name\":\"Customer.Country\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"TotalSalesAmount\"},\"Name\":\"Sales.TotalSalesAmount\"}]},\"objects\":{}}}"
+        },
+        {
+          "x": 500,
+          "y": 0,
+          "z": 1,
+          "width": 300,
+          "height": 200,
+          "config": "{\"name\":\"slicer000000000000002\",\"layouts\":[{\"id\":0,\"position\":{\"x\":500,\"y\":0,\"z\":1,\"width\":300,\"height\":200,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Customer.Country\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Customer\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Country\"},\"Name\":\"Customer.Country\"}]},\"objects\":{}}}"
+        }
+      ]
+    }
+  ]
+}

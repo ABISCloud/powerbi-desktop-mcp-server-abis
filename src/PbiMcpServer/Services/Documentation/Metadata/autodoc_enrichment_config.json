@@ -1,0 +1,193 @@
+{
+  "version": "1.0.0",
+  "features": {
+    "enableHeuristicEstimates": false,
+    "enableExpensiveDataQualityChecks": false
+  },
+  "budgets": {
+    "maxMeasuresForDaxComplexity": 500,
+    "daxComplexityOverflowPolicy": "Skip",
+    "maxTablesForDataQuality": 50,
+    "maxColumnsPerTableForDataQuality": 200,
+    "dataQualityOverflowPolicy": "Skip"
+  },
+  "thresholds": {
+    "nullPctRed": 0.5,
+    "nullPctAmber": 0.1
+  },
+  "scoring": {
+    "comparativeBands": {
+      "lowMaxInclusive": 7,
+      "mediumMaxInclusive": 14,
+      "highMinInclusive": 15
+    },
+    "daxPatternWeights": [
+      {
+        "patternId": "nested-calculate",
+        "regex": "CALCULATE[\\s\\S]*CALCULATE",
+        "weight": 10,
+        "rationale": "Multiple context transitions. Comparative only; not measured."
+      },
+      {
+        "patternId": "iterator-with-filter",
+        "regex": "(SUMX|AVERAGEX|MINX|MAXX)[\\s\\S]*FILTER",
+        "weight": 8,
+        "rationale": "Row-by-row iteration combined with filtering. Comparative only; not measured."
+      },
+      {
+        "patternId": "iterator",
+        "regex": "\\b(SUMX|AVERAGEX|MINX|MAXX)\\b",
+        "weight": 5,
+        "rationale": "Iterator functions may be expensive depending on cardinality. Comparative only; not measured."
+      },
+      {
+        "patternId": "simple-aggregation",
+        "regex": "^\\s*(SUM|AVERAGE|COUNT|COUNTA|MIN|MAX)\\s*\\(",
+        "weight": 1,
+        "rationale": "Simple aggregations are typically low complexity. Comparative only; not measured."
+      }
+    ]
+  },
+  "connectors": {
+    "libraryVersion": "2025-12-18",
+    "definitions": [
+      {
+        "id": "odbc",
+        "displayName": "ODBC",
+        "deployment": "On-Premises",
+        "category": "Database",
+        "supportsDirectQuery": false,
+        "requiresGateway": true,
+        "patterns": [
+          {
+            "regex": "Odbc\\.DataSource\\(\\s*\"(?<dsn>[^\"]+)\"",
+            "targetGroup": "dsn",
+            "authMethod": "DSN"
+          },
+          {
+            "regex": "Odbc\\.DataSource\\(\\s*\\[(?<props>[^\\]]+)\\]",
+            "targetGroup": "props",
+            "authMethod": "ConnectionString"
+          }
+        ]
+      },
+      {
+        "id": "sqlserver",
+        "displayName": "SQL Server",
+        "deployment": "Hybrid",
+        "category": "Database",
+        "supportsDirectQuery": true,
+        "requiresGateway": true,
+        "patterns": [
+          {
+            "regex": "Sql\\.Database\\(\\s*\"(?<server>[^\"]+)\"\\s*,\\s*\"(?<db>[^\"]+)\"",
+            "targetGroup": "server",
+            "databaseGroup": "db",
+            "authMethod": "Integrated/SQLAuth"
+          }
+        ]
+      },
+      {
+        "id": "oracle",
+        "displayName": "Oracle",
+        "deployment": "On-Premises",
+        "category": "Database",
+        "supportsDirectQuery": true,
+        "requiresGateway": true,
+        "patterns": [
+          {
+            "regex": "Oracle\\.Database\\(\\s*\"(?<server>[^\"]+)\"",
+            "targetGroup": "server",
+            "authMethod": "Basic/Oracle"
+          }
+        ]
+      },
+      {
+        "id": "sap-hana",
+        "displayName": "SAP HANA",
+        "deployment": "On-Premises",
+        "category": "Database",
+        "supportsDirectQuery": true,
+        "requiresGateway": true,
+        "patterns": [
+          {
+            "regex": "Sap\\.Hana\\.Database\\(\\s*\"(?<server>[^\"]+)\"",
+            "targetGroup": "server",
+            "authMethod": "SAP"
+          }
+        ]
+      },
+      {
+        "id": "web-contents",
+        "displayName": "Web/REST API",
+        "deployment": "Cloud",
+        "category": "API",
+        "supportsDirectQuery": false,
+        "requiresGateway": false,
+        "patterns": [
+          {
+            "regex": "Web\\.Contents\\(\\s*\"(?<url>[^\"]+)\"",
+            "targetGroup": "url",
+            "authMethod": "Anonymous/ApiKey/OAuth"
+          }
+        ]
+      },
+      {
+        "id": "sharepoint",
+        "displayName": "SharePoint",
+        "deployment": "Cloud",
+        "category": "Service",
+        "supportsDirectQuery": false,
+        "requiresGateway": false,
+        "patterns": [
+          {
+            "regex": "SharePoint\\.(Tables|Contents)\\(\\s*\"(?<url>[^\"]+)\"",
+            "targetGroup": "url",
+            "authMethod": "OAuth/SharePoint"
+          }
+        ]
+      },
+      {
+        "id": "file",
+        "displayName": "File",
+        "deployment": "Local",
+        "category": "File",
+        "supportsDirectQuery": false,
+        "requiresGateway": true,
+        "patterns": [
+          {
+            "regex": "File\\.Contents\\(\\s*\"(?<path>[^\"]+)\"",
+            "targetGroup": "path"
+          },
+          {
+            "regex": "Folder\\.Contents\\(\\s*\"(?<path>[^\"]+)\"",
+            "targetGroup": "path"
+          },
+          {
+            "regex": "Excel\\.Workbook\\(\\s*File\\.Contents\\(\\s*\"(?<path>[^\"]+)\"",
+            "targetGroup": "path"
+          },
+          {
+            "regex": "Csv\\.Document\\(\\s*File\\.Contents\\(\\s*\"(?<path>[^\"]+)\"",
+            "targetGroup": "path"
+          }
+        ]
+      },
+      {
+        "id": "azure-storage",
+        "displayName": "Azure Storage",
+        "deployment": "Cloud",
+        "category": "Storage",
+        "supportsDirectQuery": false,
+        "requiresGateway": false,
+        "patterns": [
+          {
+            "regex": "AzureStorage\\.(Blobs|Tables)\\(\\s*\"(?<acc>[^\"]+)\"",
+            "targetGroup": "acc",
+            "authMethod": "Key/SAS/OAuth"
+          }
+        ]
+      }
+    ]
+  }
+}

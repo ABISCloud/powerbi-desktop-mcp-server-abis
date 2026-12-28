@@ -1,0 +1,238 @@
+{
+  "version": "2025-12-18",
+  "domains": {
+    "pharma_qc": {
+      "stakeholders": [
+        {
+          "role": "Executive",
+          "whatTheyMonitor": "High-level KPIs, trends",
+          "modelSupport": "Summary tables, aggregated measures",
+          "decisionPerspective": "**Executive (VP/Leadership):** High-level dashboards showing key performance indicators, trends, and strategic metrics."
+        },
+        {
+          "role": "Business Manager",
+          "whatTheyMonitor": "Operational metrics, workflow status",
+          "modelSupport": "Fact tables, process tables",
+          "decisionPerspective": "**Business Manager:** Operational dashboards with process metrics, workflow status, and operational KPIs."
+        },
+        {
+          "role": "Business Analyst",
+          "whatTheyMonitor": "Detailed analysis, drill-downs",
+          "modelSupport": "All tables, relationships",
+          "decisionPerspective": "**Business Analyst:** Detailed analysis views with drill-down capabilities, trend analysis, and root cause investigation."
+        },
+        {
+          "role": "Data User",
+          "whatTheyMonitor": "Self-service analytics",
+          "modelSupport": "Filtered views, custom calculations, data exploration",
+          "decisionPerspective": "**Data User:** Self-service analytics with filtered views, custom calculations, and data exploration."
+        }
+      ],
+      "processStepRoles": [
+        {
+          "processStepPattern": "(?i)lot",
+          "decisionRole": "Release readiness"
+        },
+        {
+          "processStepPattern": "(?i)sample",
+          "decisionRole": "Throughput & backlog"
+        },
+        {
+          "processStepPattern": "(?i)test",
+          "decisionRole": "Contamination risk"
+        },
+        {
+          "processStepPattern": "(?i)approval",
+          "decisionRole": "Compliance decisions"
+        }
+      ],
+      "complianceGlossary": {
+        "21 CFR Part 11": "FDA regulation on electronic records and electronic signatures in the United States. Ensures that electronic records are trustworthy, reliable, and equivalent to paper records.",
+        "GMP Annex 11": "European guideline for computerized systems used in GMP-regulated activities. Covers system lifecycle, validation, data integrity, and audit trails.",
+        "ALCOA+": "Data integrity principles: Attributable, Legible, Contemporaneous, Original, Accurate, plus Complete, Consistent, Enduring, and Available."
+      },
+      "reportThresholds": {
+        "pageCountHigh": 12,
+        "visualCountHigh": 60,
+        "visualCountMedium": 30
+      }
+    },
+    "energy_utilities": {
+      "stakeholders": [
+        {
+          "role": "Executive",
+          "whatTheyMonitor": "High-level KPIs, trends",
+          "modelSupport": "Summary tables, aggregated measures",
+          "decisionPerspective": "**Executive (VP/Leadership):** High-level dashboards showing key performance indicators, trends, and strategic metrics."
+        },
+        {
+          "role": "Business Manager",
+          "whatTheyMonitor": "Operational metrics, workflow status",
+          "modelSupport": "Fact tables, process tables",
+          "decisionPerspective": "**Business Manager:** Operational dashboards with process metrics, workflow status, and operational KPIs."
+        },
+        {
+          "role": "Business Analyst",
+          "whatTheyMonitor": "Detailed analysis, drill-downs",
+          "modelSupport": "All tables, relationships",
+          "decisionPerspective": "**Business Analyst:** Detailed analysis views with drill-down capabilities, trend analysis, and root cause investigation."
+        },
+        {
+          "role": "Data User",
+          "whatTheyMonitor": "Self-service analytics",
+          "modelSupport": "Filtered views, custom calculations, data exploration",
+          "decisionPerspective": "**Data User:** Self-service analytics with filtered views, custom calculations, and data exploration."
+        }
+      ],
+      "processStepRoles": [],
+      "complianceGlossary": {},
+      "reportThresholds": {
+        "pageCountHigh": 15,
+        "visualCountHigh": 50,
+        "visualCountMedium": 25
+      }
+    },
+    "manufacturing": {
+      "stakeholders": [
+        {
+          "role": "Plant Manager",
+          "whatTheyMonitor": "Overall Equipment Effectiveness (OEE), throughput, scrap rate",
+          "modelSupport": "Production fact tables, equipment downtime logs",
+          "decisionPerspective": "**Plant Manager:** High-level dashboards showing production efficiency, equipment availability, and quality metrics."
+        },
+        {
+          "role": "Quality Control Lead",
+          "whatTheyMonitor": "Defect rates, yield, compliance status",
+          "modelSupport": "QC test result tables, batch record details",
+          "decisionPerspective": "**Quality Control Lead:** Detailed views of product quality, non-conformance reports, and batch release status."
+        },
+        {
+          "role": "Production Scheduler",
+          "whatTheyMonitor": "Order status, resource allocation, backlog",
+          "modelSupport": "Work order tables, resource capacity planning",
+          "decisionPerspective": "**Production Scheduler:** Operational views showing order progress, bottleneck analysis, and resource utilization."
+        },
+        {
+          "role": "Maintenance Engineer",
+          "whatTheyMonitor": "Equipment health, mean time between failures (MTBF)",
+          "modelSupport": "Maintenance logs, sensor data trends",
+          "decisionPerspective": "**Maintenance Engineer:** Technical dashboards for preventive maintenance planning and root cause analysis of failures."
+        }
+      ],
+      "processStepRoles": [
+        {
+          "processStepPattern": "(?i)production",
+          "decisionRole": "Throughput optimization"
+        },
+        {
+          "processStepPattern": "(?i)quality",
+          "decisionRole": "Release decisions"
+        },
+        {
+          "processStepPattern": "(?i)maintenance",
+          "decisionRole": "Resource allocation"
+        }
+      ],
+      "complianceGlossary": {
+        "ISO 9001": "International standard for Quality Management Systems (QMS). Focuses on meeting customer requirements and enhancing satisfaction.",
+        "ISO 55000": "International standards for Asset Management. Provides guidance for managing physical assets throughout their lifecycle."
+      },
+      "reportThresholds": {
+        "pageCountHigh": 12,
+        "visualCountHigh": 50,
+        "visualCountMedium": 25
+      }
+    },
+    "finance": {
+      "stakeholders": [
+        {
+          "role": "CFO / Finance Director",
+          "whatTheyMonitor": "Financial performance, budget adherence, risk management",
+          "modelSupport": "Summarized financial statements, variance analysis",
+          "decisionPerspective": "**CFO:** Strategic dashboards showing profitability, cash flow, and financial health metrics."
+        },
+        {
+          "role": "Financial Controller",
+          "whatTheyMonitor": "Accounting accuracy, internal controls, audit compliance",
+          "modelSupport": "General ledger details, transaction logs, reconciliation reports",
+          "decisionPerspective": "**Financial Controller:** Detailed analysis of account balances, cost allocation, and control effectiveness."
+        },
+        {
+          "role": "Budget Owner",
+          "whatTheyMonitor": "Departmental spending vs budget, forecasts",
+          "modelSupport": "Cost center reports, budget allocation tables",
+          "decisionPerspective": "**Budget Owner:** Operational views showing spending trends, budget consumption, and forecasting accuracy."
+        },
+        {
+          "role": "Internal Auditor",
+          "whatTheyMonitor": "Transaction integrity, separation of duties, compliance gaps",
+          "modelSupport": "Journal entry details, user access logs, audit trails",
+          "decisionPerspective": "**Internal Auditor:** Compliance-focused views for transaction testing and control verification."
+        }
+      ],
+      "processStepRoles": [
+        {
+          "processStepPattern": "(?i)ledger",
+          "decisionRole": "Financial reporting"
+        },
+        {
+          "processStepPattern": "(?i)budget",
+          "decisionRole": "Spending control"
+        },
+        {
+          "processStepPattern": "(?i)audit",
+          "decisionRole": "Risk mitigation"
+        }
+      ],
+      "complianceGlossary": {
+        "SOX": "Sarbanes-Oxley Act. US federal law that set new or expanded requirements for all US public company boards, management and public accounting firms.",
+        "IFRS": "International Financial Reporting Standards. A set of accounting standards developed by the International Accounting Standards Board (IASB)."
+      },
+      "reportThresholds": {
+        "pageCountHigh": 10,
+        "visualCountHigh": 40,
+        "visualCountMedium": 20
+      }
+    },
+    "generic": {
+      "stakeholders": [
+        {
+          "role": "Executive",
+          "whatTheyMonitor": "High-level KPIs, trends",
+          "modelSupport": "Summary tables, aggregated measures",
+          "decisionPerspective": "**Executive (VP/Leadership):** High-level dashboards showing key performance indicators, trends, and strategic metrics."
+        },
+        {
+          "role": "Business Manager",
+          "whatTheyMonitor": "Operational metrics, workflow status",
+          "modelSupport": "Fact tables, process tables",
+          "decisionPerspective": "**Business Manager:** Operational dashboards with process metrics, workflow status, and operational KPIs."
+        },
+        {
+          "role": "Business Analyst",
+          "whatTheyMonitor": "Detailed analysis, drill-downs",
+          "modelSupport": "All tables, relationships",
+          "decisionPerspective": "**Business Analyst:** Detailed analysis views with drill-down capabilities, trend analysis, and root cause investigation."
+        },
+        {
+          "role": "Data User",
+          "whatTheyMonitor": "Self-service analytics",
+          "modelSupport": "Filtered views, custom calculations, data exploration",
+          "decisionPerspective": "**Data User:** Self-service analytics with filtered views, custom calculations, and data exploration."
+        }
+      ],
+      "processStepRoles": [],
+      "complianceGlossary": {},
+      "reportThresholds": {
+        "pageCountHigh": 12,
+        "visualCountHigh": 60,
+        "visualCountMedium": 30
+      }
+    }
+  }
+}
+
+
+
+
+
