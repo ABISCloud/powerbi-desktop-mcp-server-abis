@@ -68,7 +68,7 @@ Reference: [docs/API.md](docs/API.md) · [docs/VALIDATION_RULES.md](docs/VALIDAT
 
 ### 1. Get the executable
 
-Download the executable from the [Releases page](https://github.com/ABISCloud/powerbi-desktop-mcp-server-abis/releases), or [build it from source](#️-build-from-source). Remove the version number from its name, so that the path in the next step stays the same after an update, and put it in a folder that stays (`C:\Program Files` asks for administrator rights; any other folder works too), for example:
+Download the `.zip` file of the latest release from the [Releases page](https://github.com/ABISCloud/powerbi-desktop-mcp-server-abis/releases) and unzip it, or [build the executable from source](#️-build-from-source). Remove the version number from the name of the executable, so that the path in the next step stays the same after an update, and put it in a folder that stays (`C:\Program Files` asks for administrator rights; any other folder works too), for example:
 
 ```
 C:\Program Files\PowerBI-MCP\PbiMcpServerAbisSidecar.exe

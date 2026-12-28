@@ -100,7 +100,7 @@ Every release has its own number, for example `2.1.0.15`. It comes from the `.ve
 1. Start on an up-to-date `main` without local changes. For new features or breaking changes, raise `BaseVersion` in `.version` first.
 2. Run `.\BUILD_ALL.ps1 -VersionSuffix`. It runs the tests, adds 1 to `BuildNumber` and builds the executable and the `.mcpb` packages with that number. Without `-VersionSuffix` the number stays the same, which is right for a trial build.
 3. In `docs/CHANGELOG.md`, put the entries under "Unreleased" below a new heading with the number and the date.
-4. Commit `.version` and the changelog and push them to `main`.
+4. Commit `.version` and the changelog on a branch, open a pull request and merge it when the build is green. `main` is protected, so nobody pushes to it directly.
 5. Create a release on GitHub with the tag `v<number>` on `main`, for example `v2.1.0.15`. Attach a `.zip` with the executable and its license files, the `.mcpb` package and the SHA-256 checksums. Never commit these files.
 
 Never use a number twice, also not when you replace a broken release.
